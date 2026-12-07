@@ -1,7 +1,25 @@
-from django.shortcuts import render
-from django.http import HttpResponse
+from django.shortcuts import get_object_or_404, redirect
+from django.contrib.auth.decorators import login_required
+from django.core.exceptions import PermissionDenied
 
-# Create your views here.
+from courses.models import Course
+from .models import Enrollment
 
-def enrollments_home(request):
-    return HttpResponse("Welcome to LearnHub Enrollments")
+
+@login_required
+def enroll_course(request, course_id):
+
+    if request.method != 'POST':
+        raise PermissionDenied
+
+    if not request.user.groups.filter(name='Student').exists():
+        raise PermissionDenied
+
+    course = get_object_or_404(Course, id=course_id)
+
+    Enrollment.objects.get_or_create(
+        student=request.user,
+        course=course
+    )
+
+    return redirect('courses:home')

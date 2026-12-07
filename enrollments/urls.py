@@ -4,5 +4,5 @@ from . import views
 app_name = 'enrollments'
 
 urlpatterns = [
-    path('', views.enrollments_home, name='home'),
+    path('enroll/<int:course_id>/', views.enroll_course, name='enroll_course'),
 ]

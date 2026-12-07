@@ -1,0 +1,10 @@
+<h2>My Assigned Courses</h2>
+
+{% for course in courses %}
+    <div>
+        <h3>{{ course.title }}</h3>
+        <p>{{ course.description }}</p>
+    </div>
+{% empty %}
+    <p>No courses assigned to you.</p>
+{% endfor %}

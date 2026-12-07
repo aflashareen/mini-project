@@ -1,0 +1,8 @@
+<h1>Welcome to LearnHub!</h1>
+
+<h2>Hello, {{ request.user.username }}</h2>
+
+<form method="POST" action="{% url 'accounts:logout' %}">
+    {% csrf_token %}
+    <button type="submit">Logout</button>
+</form>

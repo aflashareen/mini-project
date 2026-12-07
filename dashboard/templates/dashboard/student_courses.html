@@ -1,0 +1,17 @@
+
+<h2>Available Courses</h2>
+
+{% for course in courses %}
+    <div>
+        <h3>{{ course.title }}</h3>
+        <p>{{ course.description }}</p>
+        <p>Instructor: {{ course.instructor|default:"Not assigned" }}</p>
+
+        <form method="POST" action="{% url 'enrollments:enroll_course' course.id %}">
+            {% csrf_token %}
+            <button type="submit">Enroll Now</button>
+        </form>
+    </div>
+{% empty %}
+    <p>No courses available.</p>
+{% endfor %}
