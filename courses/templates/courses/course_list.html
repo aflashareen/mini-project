@@ -1,23 +1,25 @@
-
 <h2>Available Courses</h2>
 
 {% for course in courses %}
-    <div>
-        <h3>{{ course.title }}</h3>
+<div>
+    <h3>{{ course.title }}</h3>
 
-        <p>{{ course.description }}</p>
+    <p>{{ course.description }}</p>
 
-        <p>Instructor: {{ course.instructor|default:"Not assigned" }}</p>
+    <p>Instructor: {{ course.instructor|default:"Not assigned" }}</p>
 
-        {% if is_student %}
-            <form method="POST"
-                  action="{% url 'enrollments:enroll_course' course.id %}">
-                {% csrf_token %}
-                <button type="submit">Enroll Now</button>
-            </form>
-        {% endif %}
-    </div>
+    {% if is_student %}
+    {% if course.id in enrolled_course_ids %}
+    <p>Already Enrolled</p>
+    {% else %}
+    <form method="POST" action="{% url 'enrollments:enroll_course' course.id %}">
+        {% csrf_token %}
+        <button type="submit">Enroll Now</button>
+    </form>
+    {% endif %}
+    {% endif %}
+</div>
 
 {% empty %}
-    <p>No courses available.</p>
+<p>No courses available.</p>
 {% endfor %}

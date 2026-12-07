@@ -1,0 +1,16 @@
+
+<h1>Update Learning Material</h1>
+
+<form method="POST" enctype="multipart/form-data">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">Update Material</button>
+
+</form>
+
+<a href="{% url 'materials:home' %}">
+    Back to Materials
+</a>

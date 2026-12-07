@@ -9,18 +9,27 @@ from django.shortcuts import get_object_or_404
 @login_required
 def create_course(request):
 
-    if not request.user.groups.filter(name='Admin').exists():
+    is_admin = request.user.groups.filter(name='Admin').exists()
+    is_instructor = request.user.groups.filter(name='Instructor').exists()
+
+    if not (is_admin or is_instructor):
         raise PermissionDenied
 
     if request.method == 'POST':
-        form = CourseForm(request.POST)
+        form = CourseForm(request.POST, user=request.user)
 
         if form.is_valid():
-            form.save()
-            return redirect('dashboard:admin_dashboard')
+            course = form.save(commit=False)
+
+            if is_instructor and not is_admin:
+                course.instructor = request.user
+
+            course.save()
+
+            return redirect('courses:home')
 
     else:
-        form = CourseForm()
+        form = CourseForm(user=request.user)
 
     return render(request, 'courses/create_course.html', {'form': form})
 
@@ -42,9 +51,18 @@ def course_list(request):
 
     is_student = user.groups.filter(name='Student').exists()
 
+    enrolled_course_ids = []
+
+    if is_student:
+        enrolled_course_ids = user.student_enrollments.values_list(
+            'course_id',
+            flat=True
+        )
+
     return render(request, 'courses/course_list.html', {
         'courses': courses,
-        'is_student': is_student
+        'is_student': is_student,
+        'enrolled_course_ids': enrolled_course_ids
     })
     
 @login_required
@@ -65,19 +83,26 @@ def update_course(request, course_id):
         raise PermissionDenied
 
     if request.method == 'POST':
-        form = CourseForm(request.POST, instance=course)
+        form = CourseForm(
+            request.POST,
+            instance=course,
+            user=request.user
+        )
 
         if form.is_valid():
             form.save()
             return redirect('courses:home')
 
     else:
-        form = CourseForm(instance=course)
+        form = CourseForm(
+            instance=course,
+            user=request.user
+        )
 
     return render(request, 'courses/update_course.html', {
         'form': form
     })
-
+    
 @login_required
 def delete_course(request, course_id):
 

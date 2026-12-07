@@ -1,0 +1,46 @@
+
+<h1>LearnHub - Learning Materials</h1>
+
+{% if not is_student %}
+    <a href="{% url 'materials:create' %}">
+        Add New Material
+    </a>
+{% endif %}
+
+<hr>
+
+{% for material in materials %}
+
+    <h3>{{ material.title }}</h3>
+
+    <p>Course: {{ material.course.title }}</p>
+
+    <p>Type: {{ material.get_material_type_display }}</p>
+
+    {% if material.file %}
+        <a href="{{ material.file.url }}" target="_blank">
+            View File
+        </a>
+    {% endif %}
+
+    {% if material.external_url %}
+        <a href="{{ material.external_url }}" target="_blank">
+            Open Link
+        </a>
+    {% endif %}
+
+    {% if not is_student %}
+        <a href="{% url 'materials:update' material.id %}">
+            Edit
+        </a>
+
+        <a href="{% url 'materials:delete' material.id %}">
+            Delete
+        </a>
+    {% endif %}
+
+    <hr>
+
+{% empty %}
+    <p>No learning materials available.</p>
+{% endfor %}

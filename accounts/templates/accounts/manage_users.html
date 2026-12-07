@@ -1,0 +1,58 @@
+<h2>Manage Users</h2>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Current Role</th>
+            <th>Change Role</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for item in user_data %}
+        <tr>
+            <td>{{ item.user.username }}</td>
+            <td>{{ item.user.email }}</td>
+
+            <td>
+                {% for group in item.user.groups.all %}
+                {{ group.name }}
+                {% empty %}
+                No Role
+                {% endfor %}
+            </td>
+
+            <td>
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <input type="hidden" name="user_id" value="{{ item.user.id }}">
+
+                    {{ item.form.role }}
+
+                    <button type="submit">Update Role</button>
+                </form>
+            </td>
+
+            <td>
+                {% if item.user.is_active %}
+                Active
+                <form method="POST" action="{% url 'accounts:toggle_user_status' item.user.id %}">
+                    {% csrf_token %}
+                    <button type="submit">Deactivate</button>
+                </form>
+                {% else %}
+                Inactive
+                <form method="POST" action="{% url 'accounts:toggle_user_status' item.user.id %}">
+                    {% csrf_token %}
+                    <button type="submit">Activate</button>
+                </form>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>

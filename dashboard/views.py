@@ -42,7 +42,6 @@ def student_dashboard(request):
 
     return render(request, 'dashboard/student.html')
 
-from courses.models import Course
 
 @login_required
 def student_courses(request):
