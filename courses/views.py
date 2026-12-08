@@ -4,9 +4,10 @@ from django.core.exceptions import PermissionDenied
 from .forms import CourseForm
 from .models import Course
 from django.shortcuts import get_object_or_404
-
+from django.contrib.auth.decorators import login_required, permission_required
 
 @login_required
+@permission_required('courses.add_course', raise_exception=True)
 def create_course(request):
 
     is_admin = request.user.groups.filter(name='Admin').exists()
@@ -66,6 +67,7 @@ def course_list(request):
     })
     
 @login_required
+@permission_required('courses.change_course', raise_exception=True)
 def update_course(request, course_id):
 
     course = get_object_or_404(Course, id=course_id)

@@ -1,5 +1,6 @@
-from django.shortcuts import get_object_or_404, redirect
-from django.contrib.auth.decorators import login_required
+
+from django.shortcuts import get_object_or_404, redirect, render
+from django.contrib.auth.decorators import login_required, permission_required
 from django.core.exceptions import PermissionDenied
 
 from courses.models import Course
@@ -23,3 +24,20 @@ def enroll_course(request, course_id):
     )
 
     return redirect('courses:home')
+
+
+@login_required
+@permission_required(
+    'courses.can_manage_enrollments',
+    raise_exception=True
+)
+def manage_enrollments(request):
+    enrollments = Enrollment.objects.select_related(
+        'student', 'course'
+    )
+
+    return render(
+        request,
+        'enrollments/manage_enrollments.html',
+        {'enrollments': enrollments}
+    )
