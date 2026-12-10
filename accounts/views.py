@@ -1,11 +1,10 @@
 from django.shortcuts import render, redirect
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.models import Group
-from .forms import RegistrationForm
+from .forms import RegistrationForm, UserRoleForm
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
 from django.contrib.auth import get_user_model
-from .forms import RegistrationForm, UserRoleForm
 from django.shortcuts import get_object_or_404
 
 User = get_user_model()
@@ -20,10 +19,8 @@ def register(request):
             user.groups.add(student_group)
 
             return redirect('accounts:login')
-
     else:
         form = RegistrationForm()
-
     return render(request, 'accounts/register.html', {'form': form})
 
 

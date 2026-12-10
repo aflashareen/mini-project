@@ -1,9 +1,45 @@
-<h2>Create Course</h2>
+<h1>Create Course</h1>
 
-<form method="POST">
+<form method="POST" enctype="multipart/form-data">
     {% csrf_token %}
 
+    <h2>Course Details</h2>
+
     {{ form.as_p }}
+
+    {% if form.errors %}
+    <div class="errors">
+        {{ form.errors }}
+    </div>
+    {% endif %}
+    <hr>
+
+    <h2>Learning Materials</h2>
+
+    {{ formset.management_form }}
+
+    {% for material_form in formset %}
+    <div>
+        <h3>Material {{ forloop.counter }}</h3>
+
+        {{ material_form.as_p }}
+        {% if material_form.errors %}
+        <div class="errors">
+            {{ material_form.errors }}
+        </div>
+        {% endif %}
+
+        {% if material_form.non_field_errors %}
+        {{ material_form.non_field_errors }}
+        {% endif %}
+    </div>
+    {% endfor %}
+    
+    {% if formset.non_form_errors %}
+    <div class="errors">
+        {{ formset.non_form_errors }}
+    </div>
+    {% endif %}
 
     <button type="submit">Create Course</button>
 </form>

@@ -1,1 +1,22 @@
-<h1>Welcome to Student Dashboard</h1>
+{% extends 'base.html' %}
+
+{% block title %}
+Student Dashboard | LearnHub
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <h1>Welcome, {{ request.user.username }}!</h1>
+
+    <p>You are logged in as a Student.</p>
+
+    <a href="{% url 'dashboard:student_courses' %}"
+       class="btn btn-primary">
+        Explore Courses
+    </a>
+
+</div>
+
+{% endblock %}

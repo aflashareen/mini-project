@@ -1,5 +1,6 @@
-
 from django import forms
+from django.forms import inlineformset_factory
+
 from .models import LearningMaterial
 from courses.models import Course
 
@@ -29,3 +30,14 @@ class LearningMaterialForm(forms.ModelForm):
 
         else:
             self.fields['course'].queryset = Course.objects.none()
+
+
+# Add this below the existing class
+
+LearningMaterialFormSet = inlineformset_factory(
+    Course,
+    LearningMaterial,
+    fields=['title', 'material_type', 'file', 'external_url'],
+    extra=3,
+    can_delete=True
+)
