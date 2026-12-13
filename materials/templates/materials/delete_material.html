@@ -1,16 +1,23 @@
+{% extends 'base.html' %}
 
-<h1>Delete Learning Material</h1>
+{% block title %}Delete Learning Material | LearnHub{% endblock %}
 
-<p>Are you sure you want to delete "{{ material.title }}"?</p>
+{% block content %}
+
+<h2>Delete Learning Material</h2>
+
+<p>
+    Are you sure you want to delete "{{ material.title }}"?
+</p>
 
 <form method="POST">
-
     {% csrf_token %}
 
     <button type="submit">Yes, Delete</button>
-
 </form>
 
 <a href="{% url 'materials:home' %}">
     Cancel
 </a>
+
+{% endblock %}

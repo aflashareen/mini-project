@@ -1,5 +1,10 @@
+{% extends 'base.html' %}
 
-<h1>LearnHub - Learning Materials</h1>
+{% block title %}Learning Materials | LearnHub{% endblock %}
+
+{% block content %}
+
+<h2>LearnHub - Learning Materials</h2>
 
 {% if not is_student %}
     <a href="{% url 'materials:create' %}">
@@ -14,7 +19,6 @@
     <h3>{{ material.title }}</h3>
 
     <p>Course: {{ material.course.title }}</p>
-
     <p>Type: {{ material.get_material_type_display }}</p>
 
     {% if material.file %}
@@ -30,13 +34,8 @@
     {% endif %}
 
     {% if not is_student %}
-        <a href="{% url 'materials:update' material.id %}">
-            Edit
-        </a>
-
-        <a href="{% url 'materials:delete' material.id %}">
-            Delete
-        </a>
+        <a href="{% url 'materials:update' material.id %}">Edit</a>
+        <a href="{% url 'materials:delete' material.id %}">Delete</a>
     {% endif %}
 
     <hr>
@@ -44,3 +43,5 @@
 {% empty %}
     <p>No learning materials available.</p>
 {% endfor %}
+
+{% endblock %}

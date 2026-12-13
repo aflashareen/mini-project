@@ -1,5 +1,10 @@
+{% extends 'base.html' %}
 
-<h1>Update Learning Material</h1>
+{% block title %}Update Learning Material | LearnHub{% endblock %}
+
+{% block content %}
+
+<h2>Update Learning Material</h2>
 
 <form method="POST" enctype="multipart/form-data">
 
@@ -14,3 +19,5 @@
 <a href="{% url 'materials:home' %}">
     Back to Materials
 </a>
+
+{% endblock %}
