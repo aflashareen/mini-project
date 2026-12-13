@@ -1,5 +1,4 @@
-
-from django.shortcuts import get_object_or_404, redirect, render
+from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required, permission_required
 from django.core.exceptions import PermissionDenied
 
@@ -10,14 +9,10 @@ from .models import Enrollment
 @login_required
 def enroll_course(request, course_id):
 
-    print("METHOD:", request.method)
-    print("USER:", request.user.username)
-    print("GROUPS:", list(request.user.groups.values_list('name', flat=True)))
-
-    if request.method != 'POST':
+    if request.method != "POST":
         raise PermissionDenied("Request must be POST")
 
-    if not request.user.groups.filter(name='Student').exists():
+    if not request.user.groups.filter(name="Student").exists():
         raise PermissionDenied("User is not a Student")
 
     course = get_object_or_404(Course, id=course_id)
@@ -27,40 +22,33 @@ def enroll_course(request, course_id):
         course=course
     )
 
-    return redirect('dashboard:student_courses')
+    return redirect("dashboard:student_courses")
+
 
 @login_required
-@permission_required(
-    'courses.can_manage_enrollments',
-    raise_exception=True
-)
+@permission_required("courses.can_manage_enrollments", raise_exception=True)
 def manage_enrollments(request):
+
     enrollments = Enrollment.objects.select_related(
-        'student', 'course'
+        "student", "course"
     )
 
-    return render(
-       request,
-       'enrollments/manage_enrollments.html',
-        {
-        'enrollments': enrollments,
-        'status_choices': Enrollment.Status.choices
-        }
-    )
+    return render(request, "enrollments/manage_enrollments.html", {
+        "enrollments": enrollments,
+        "status_choices": Enrollment.Status.choices
+    })
+
 
 @login_required
-@permission_required(
-    'courses.can_manage_enrollments',
-    raise_exception=True
-)
+@permission_required("courses.can_manage_enrollments", raise_exception=True)
 def update_enrollment_status(request, enrollment_id):
 
-    if request.method != 'POST':
+    if request.method != "POST":
         raise PermissionDenied
 
     enrollment = get_object_or_404(Enrollment, id=enrollment_id)
 
-    new_status = request.POST.get('status')
+    new_status = request.POST.get("status")
 
     if new_status not in Enrollment.Status.values:
         raise PermissionDenied("Invalid enrollment status")
@@ -68,4 +56,4 @@ def update_enrollment_status(request, enrollment_id):
     enrollment.status = new_status
     enrollment.save()
 
-    return redirect('enrollments:manage_enrollments')
+    return redirect("enrollments:manage_enrollments")

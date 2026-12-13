@@ -1,18 +1,18 @@
 from django.db import models
 
-# Create your models here.
+
 class LearningMaterial(models.Model):
 
     class MaterialType(models.TextChoices):
-        VIDEO = 'VIDEO', 'Video'
-        PDF = 'PDF', 'PDF'
-        DOCUMENT = 'DOCUMENT', 'Document'
-        LINK = 'LINK', 'External Link'
+        VIDEO = "VIDEO", "Video"
+        PDF = "PDF", "PDF"
+        DOCUMENT = "DOCUMENT", "Document"
+        LINK = "LINK", "External Link"
 
     course = models.ForeignKey(
-        'courses.Course',
+        "courses.Course",
         on_delete=models.CASCADE,
-        related_name='learning_materials'
+        related_name="learning_materials"
     )
 
     title = models.CharField(max_length=200)
@@ -23,7 +23,7 @@ class LearningMaterial(models.Model):
     )
 
     file = models.FileField(
-        upload_to='learning_materials/',
+        upload_to="learning_materials/",
         blank=True,
         null=True
     )

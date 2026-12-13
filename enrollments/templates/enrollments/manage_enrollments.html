@@ -22,46 +22,48 @@
                 </thead>
 
                 <tbody>
+
                     {% for enrollment in enrollments %}
-                    <tr>
-                        <td>{{ enrollment.student.username }}</td>
-                        <td>{{ enrollment.course.title }}</td>
-                        <td>{{ enrollment.enrolled_at|date:"d M Y" }}</td>
-                        <td>
-                            <form method="POST" action="{% url 'enrollments:update_status' enrollment.id %}"
-                                class="d-flex gap-2">
+                        <tr>
+                            <td>{{ enrollment.student.username }}</td>
+                            <td>{{ enrollment.course.title }}</td>
+                            <td>{{ enrollment.enrolled_at|date:"d M Y" }}</td>
 
-                                {% csrf_token %}
+                            <td>
+                                <form method="POST"
+                                      action="{% url 'enrollments:update_status' enrollment.id %}"
+                                      class="d-flex gap-2">
 
-                                <select name="status" class="form-select form-select-sm">
+                                    {% csrf_token %}
 
-                                    {% for value, label in status_choices %}
+                                    <select name="status" class="form-select form-select-sm">
 
-                                    <option value="{{ value }}" {% if enrollment.status == value %}selected{% endif %}>
-                                        {{ label }}
-                                    </option>
+                                        {% for value, label in status_choices %}
+                                            <option value="{{ value }}"
+                                                {% if enrollment.status == value %}selected{% endif %}>
+                                                {{ label }}
+                                            </option>
+                                        {% endfor %}
 
-                                    {% endfor %}
+                                    </select>
 
-                                </select>
+                                    <button type="submit" class="btn btn-sm btn-primary">
+                                        Update
+                                    </button>
 
-                                <button type="submit" class="btn btn-sm btn-primary">
-                                    Update
-                                </button>
-
-                            </form>
-                        </td>
-                    </tr>
+                                </form>
+                            </td>
+                        </tr>
 
                     {% empty %}
-                    <tr>
-                        <td colspan="4" class="text-center text-muted py-4">
-                            No enrollments found.
-                        </td>
-                    </tr>
+                        <tr>
+                            <td colspan="4" class="text-center text-muted py-4">
+                                No enrollments found.
+                            </td>
+                        </tr>
                     {% endfor %}
-                </tbody>
 
+                </tbody>
             </table>
         </div>
 
