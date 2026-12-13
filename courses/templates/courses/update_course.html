@@ -1,43 +1,83 @@
+{% extends 'base.html' %}
 
-<h2>Update Course</h2>
+{% block title %}Update Course | LearnHub{% endblock %}
 
-<form method="POST" enctype="multipart/form-data">
-    {% csrf_token %}
+{% block content %}
 
-    <h3>Course Details</h3>
-    {{ form.as_p }}
+<div class="create-course-container">
 
-    {% if form.errors %}
-        <div class="errors">
-            {{ form.errors }}
-        </div>
-    {% endif %}
+    <div class="create-course-header">
+        <span class="create-course-label">LEARNHUB MANAGEMENT</span>
+        <h2>Update Course</h2>
+        <p>Edit your course details and learning materials.</p>
+    </div>
 
-    <hr>
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
 
-    <h3>Learning Materials</h3>
+<!-- Course Details -->
+        <div class="create-course-card">
 
-    {{ formset.management_form }}
+            <div class="form-section-heading">
+                <h4>Course Details</h4>
+                <p>Update the basic information about your course.</p>
+            </div>
 
-    {% for material_form in formset %}
-        <div>
-            <h4>Material {{ forloop.counter }}</h4>
+            {{ form.as_p }}
 
-            {{ material_form.as_p }}
-
-            {% if material_form.errors %}
+            {% if form.errors %}
                 <div class="errors">
-                    {{ material_form.errors }}
+                    {{ form.errors }}
                 </div>
             {% endif %}
-        </div>
-    {% endfor %}
 
-    {% if formset.non_form_errors %}
-        <div class="errors">
-            {{ formset.non_form_errors }}
         </div>
-    {% endif %}
 
-    <button type="submit">Update Course</button>
-</form>
+<!-- Learning Materials -->
+        <div class="create-course-card">
+
+            <div class="form-section-heading">
+                <h4>Learning Materials</h4>
+                <p>Update your videos, PDFs, documents or links.</p>
+            </div>
+
+            {{ formset.management_form }}
+
+            {% for material_form in formset %}
+                <div class="material-form-card">
+
+                    <h5>Material {{ forloop.counter }}</h5>
+
+                    {{ material_form.as_p }}
+
+                    {% if material_form.errors %}
+                        <div class="errors">
+                            {{ material_form.errors }}
+                        </div>
+                    {% endif %}
+
+                    {{ material_form.non_field_errors }}
+
+                </div>
+            {% endfor %}
+
+            {% if formset.non_form_errors %}
+                <div class="errors">
+                    {{ formset.non_form_errors }}
+                </div>
+            {% endif %}
+
+        </div>
+
+<!-- Submit Button -->
+        <div class="create-course-actions">
+            <button type="submit" class="create-course-btn">
+                Update Course
+            </button>
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

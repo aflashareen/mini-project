@@ -1,0 +1,65 @@
+
+<div class="col-md-3 col-lg-2 sidebar p-3">
+
+    <h5 class="sidebar-title mb-4">LEARNHUB</h5>
+
+    <a href="{% url 'dashboard:home' %}" class="sidebar-link">
+        <i class="bi bi-grid"></i>
+        Dashboard
+    </a>
+
+    {% for group in request.user.groups.all %}
+
+        {% if group.name == 'Admin' %}
+
+            <h6 class="sidebar-heading mt-4">ADMIN</h6>
+
+            {% if perms.auth.view_user %}
+                <a href="{% url 'accounts:manage_users' %}" class="sidebar-link">
+                    <i class="bi bi-person-gear"></i>
+                    Manage Users
+                </a>
+            {% endif %}
+
+            <a href="{% url 'courses:home' %}" class="sidebar-link">
+                <i class="bi bi-book"></i>
+                Manage Courses
+            </a>
+
+            {% if perms.courses.add_course %}
+                <a href="{% url 'courses:create_course' %}" class="sidebar-link">
+                    <i class="bi bi-plus-circle"></i>
+                    Create Course
+                </a>
+            {% endif %}
+
+            {% if perms.courses.can_manage_enrollments %}
+                <a href="{% url 'enrollments:manage_enrollments' %}" class="sidebar-link">
+                    <i class="bi bi-people"></i>
+                    Manage Enrollments
+                </a>
+            {% endif %}
+
+        {% elif group.name == 'Instructor' %}
+
+            <h6 class="sidebar-heading mt-4">INSTRUCTOR</h6>
+
+            <a href="{% url 'dashboard:instructor_courses' %}" class="sidebar-link">
+                <i class="bi bi-book"></i>
+                My Courses
+            </a>
+
+        {% elif group.name == 'Student' %}
+
+            <h6 class="sidebar-heading mt-4">STUDENT</h6>
+
+            <a href="{% url 'dashboard:student_courses' %}" class="sidebar-link">
+                <i class="bi bi-journal-bookmark"></i>
+                Explore Courses
+            </a>
+
+        {% endif %}
+
+    {% endfor %}
+
+</div>

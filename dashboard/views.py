@@ -2,6 +2,8 @@ from django.shortcuts import render, redirect
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
 from courses.models import Course
+from django.contrib.auth import get_user_model
+from enrollments.models import Enrollment
 
 @login_required
 def home(request):
@@ -40,7 +42,13 @@ def student_dashboard(request):
     if not request.user.groups.filter(name='Student').exists():
         raise PermissionDenied
 
-    return render(request, 'dashboard/student.html')
+    enrolled_courses = Course.objects.filter(
+        students=request.user
+    ).select_related('instructor')
+
+    return render(request, 'dashboard/student.html', {
+        'enrolled_courses': enrolled_courses
+    })
 
 
 @login_required
@@ -50,9 +58,15 @@ def student_courses(request):
 
     courses = Course.objects.all()
 
+    enrolled_course_ids = Enrollment.objects.filter(
+        student=request.user
+    ).values_list('course_id', flat=True)
+
     return render(request, 'dashboard/student_courses.html', {
-        'courses': courses
+        'courses': courses,
+        'enrolled_course_ids': enrolled_course_ids,
     })
+    
 @login_required
 def instructor_courses(request):
     if not request.user.groups.filter(name='Instructor').exists():
@@ -62,4 +76,34 @@ def instructor_courses(request):
 
     return render(request, 'dashboard/instructor_courses.html', {
         'courses': courses
+    })
+    
+@login_required
+def my_enrolled_courses(request):
+    if not request.user.groups.filter(name='Student').exists():
+        raise PermissionDenied
+
+    courses = Course.objects.filter(
+        students=request.user
+    )
+
+    return render(request, 'dashboard/my_enrolled_courses.html', {
+        'courses': courses
+    })
+
+@login_required
+def admin_dashboard(request):
+    if not request.user.groups.filter(name='Admin').exists():
+        raise PermissionDenied
+
+    User = get_user_model()
+
+    total_courses = Course.objects.count()
+    total_users = User.objects.count()
+    total_enrollments = Enrollment.objects.count()
+
+    return render(request, 'dashboard/admin.html', {
+        'total_courses': total_courses,
+        'total_users': total_users,
+        'total_enrollments': total_enrollments,
     })

@@ -1,45 +1,90 @@
-<h1>Create Course</h1>
+{% extends 'base.html' %}
 
-<form method="POST" enctype="multipart/form-data">
-    {% csrf_token %}
+{% block title %}Create Course | LearnHub{% endblock %}
 
-    <h2>Course Details</h2>
+{% block content %}
 
-    {{ form.as_p }}
+<div class="create-course-container">
 
-    {% if form.errors %}
-    <div class="errors">
-        {{ form.errors }}
+    <div class="create-course-header">
+        <span class="create-course-label">LEARNHUB MANAGEMENT</span>
+        <h2>Create New Course</h2>
+        <p>Create a course and upload learning materials for your students.</p>
     </div>
-    {% endif %}
-    <hr>
 
-    <h2>Learning Materials</h2>
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
 
-    {{ formset.management_form }}
+        <!-- Course Details -->
+        <div class="create-course-card">
 
-    {% for material_form in formset %}
-    <div>
-        <h3>Material {{ forloop.counter }}</h3>
+            <div class="form-section-heading">
+                <i class="bi bi-book"></i>
+                <div>
+                    <h4>Course Details</h4>
+                    <p>Enter the basic information about your course.</p>
+                </div>
+            </div>
 
-        {{ material_form.as_p }}
-        {% if material_form.errors %}
-        <div class="errors">
-            {{ material_form.errors }}
+            {{ form.as_p }}
+
+            {% if form.errors %}
+                <div class="errors">
+                    {{ form.errors }}
+                </div>
+            {% endif %}
+
         </div>
-        {% endif %}
 
-        {% if material_form.non_field_errors %}
-        {{ material_form.non_field_errors }}
-        {% endif %}
-    </div>
-    {% endfor %}
-    
-    {% if formset.non_form_errors %}
-    <div class="errors">
-        {{ formset.non_form_errors }}
-    </div>
-    {% endif %}
+<!-- Learning Materials -->
+        <div class="create-course-card materials-card">
 
-    <button type="submit">Create Course</button>
-</form>
+            <div class="form-section-heading">
+                <i class="bi bi-folder2-open"></i>
+                <div>
+                    <h4>Learning Materials</h4>
+                    <p>Add videos, PDFs, documents or learning links.</p>
+                </div>
+            </div>
+
+            {{ formset.management_form }}
+
+            {% for material_form in formset %}
+                <div class="material-form-card">
+
+                    <h5>Material {{ forloop.counter }}</h5>
+
+                    {{ material_form.as_p }}
+
+                    {% if material_form.errors %}
+                        <div class="errors">
+                            {{ material_form.errors }}
+                        </div>
+                    {% endif %}
+
+                    {{ material_form.non_field_errors }}
+
+                </div>
+            {% endfor %}
+
+            {% if formset.non_form_errors %}
+                <div class="errors">
+                    {{ formset.non_form_errors }}
+                </div>
+            {% endif %}
+
+        </div>
+
+<!-- Submit Button -->
+        <div class="create-course-actions">
+            <button type="submit" class="create-course-btn">
+                <i class="bi bi-plus-circle"></i>
+                Create Course
+            </button>
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

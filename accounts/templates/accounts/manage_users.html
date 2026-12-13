@@ -1,58 +1,105 @@
-<h2>Manage Users</h2>
+{% extends 'base.html' %}
 
-<table border="1">
-    <thead>
-        <tr>
-            <th>Username</th>
-            <th>Email</th>
-            <th>Current Role</th>
-            <th>Change Role</th>
-            <th>Status</th>
-        </tr>
-    </thead>
+{% block title %}Manage Users | LearnHub{% endblock %}
 
-    <tbody>
-        {% for item in user_data %}
-        <tr>
-            <td>{{ item.user.username }}</td>
-            <td>{{ item.user.email }}</td>
+{% block content %}
+<div class="manage-users-container">
 
-            <td>
-                {% for group in item.user.groups.all %}
-                {{ group.name }}
-                {% empty %}
-                No Role
-                {% endfor %}
-            </td>
+    <div class="manage-users-header">
+        <span class="manage-users-label">LEARNHUB ADMINISTRATION</span>
+        <h2>Manage Users</h2>
+        <p>View users, manage their roles and control account status.</p>
+    </div>
 
-            <td>
-                <form method="POST">
-                    {% csrf_token %}
+    <div class="manage-users-card">
+        <div class="manage-users-card-header">
+            <h5>User Details</h5>
+            <span>{{ user_data|length }} Users</span>
+        </div>
 
-                    <input type="hidden" name="user_id" value="{{ item.user.id }}">
+        <div class="table-responsive">
+            <table class="table manage-users-table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Current Role</th>
+                        <th>Change Role</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
 
-                    {{ item.form.role }}
+                <tbody>
+                    {% for item in user_data %}
+                    <tr>
+                        <td class="username-cell">
+                            {{ item.user.username }}
+                        </td>
 
-                    <button type="submit">Update Role</button>
-                </form>
-            </td>
+                        <td>{{ item.user.email|default:"-" }}</td>
 
-            <td>
-                {% if item.user.is_active %}
-                Active
-                <form method="POST" action="{% url 'accounts:toggle_user_status' item.user.id %}">
-                    {% csrf_token %}
-                    <button type="submit">Deactivate</button>
-                </form>
-                {% else %}
-                Inactive
-                <form method="POST" action="{% url 'accounts:toggle_user_status' item.user.id %}">
-                    {% csrf_token %}
-                    <button type="submit">Activate</button>
-                </form>
-                {% endif %}
-            </td>
-        </tr>
-        {% endfor %}
-    </tbody>
-</table>
+                        <td>
+                            {% for group in item.user.groups.all %}
+                                <span class="user-role-badge">
+                                    {{ group.name }}
+                                </span>
+                            {% empty %}
+                                <span class="text-muted">No Role</span>
+                            {% endfor %}
+                        </td>
+
+                        <td>
+                            <form method="POST" class="role-update-form">
+                                {% csrf_token %}
+                                <input type="hidden" name="user_id" value="{{ item.user.id }}">
+
+                                {{ item.form.role }}
+
+                                {% for error in item.form.role.errors %}
+                                    <small class="text-danger">{{ error }}</small>
+                                {% endfor %}
+
+                                <button type="submit" class="update-role-btn">
+                                    Update
+                                </button>
+                            </form>
+                        </td>
+
+                        <td>
+                            {% if item.user.is_active %}
+                                <span class="user-status active-status">Active</span>
+                            {% else %}
+                                <span class="user-status inactive-status">Inactive</span>
+                            {% endif %}
+
+                            {% if item.user != request.user %}
+                                <form method="POST" action="{% url 'accounts:toggle_user_status' item.user.id %}">
+                                    {% csrf_token %}
+
+                                    <button type="submit"
+                                            class="status-btn {% if item.user.is_active %}deactivate-btn{% else %}activate-btn{% endif %}">
+                                        {% if item.user.is_active %}Deactivate{% else %}Activate{% endif %}
+                                    </button>
+                                </form>
+                            {% else %}
+                                <small class="text-muted">Your account</small>
+                            {% endif %}
+                        </td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="text-center py-5">
+                            <h6>No users found</h6>
+                            <p class="text-muted mb-0">
+                                Registered users will appear here.
+                            </p>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}My Courses | LearnHub{% endblock %}
+
+{% block content %}
+
+<h2 class="fw-bold mb-2">My Courses</h2>
+<p class="text-muted mb-4">Manage the courses you have created.</p>
+
+<div class="row g-4">
+
+    {% for course in courses %}
+
+        <div class="col-md-6 col-xl-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body p-4">
+
+                    <span class="badge bg-primary-subtle text-primary mb-3">
+                        My Course
+                    </span>
+
+                    <h5 class="fw-bold">{{ course.title }}</h5>
+
+                    <p class="text-muted">
+                        {{ course.description }}
+                    </p>
+
+                    <a href="{% url 'courses:update_course' course.id %}"
+                       class="btn btn-outline-primary btn-sm">
+                        Edit Course
+                    </a>
+                    <a href="{% url 'courses:delete_course' course.id %}"
+                       class="btn btn-outline-danger btn-sm">
+                       <i class="bi bi-trash"></i> Delete
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    {% empty %}
+
+        <div class="col-12">
+            <p class="text-muted">You haven't created any courses yet.</p>
+        </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

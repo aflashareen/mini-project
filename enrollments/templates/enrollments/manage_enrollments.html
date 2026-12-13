@@ -1,27 +1,71 @@
-<h1>Manage Enrollments</h1>
+{% extends 'base.html' %}
 
-<table border="1">
-    <thead>
-        <tr>
-            <th>Student</th>
-            <th>Course</th>
-            <th>Enrollment Date</th>
-            <th>Status</th>
-        </tr>
-    </thead>
+{% block title %}Manage Enrollments | LearnHub{% endblock %}
 
-    <tbody>
-        {% for enrollment in enrollments %}
-        <tr>
-            <td>{{ enrollment.student.username }}</td>
-            <td>{{ enrollment.course.title }}</td>
-            <td>{{ enrollment.enrolled_at }}</td>
-            <td>{{ enrollment.get_status_display }}</td>
-        </tr>
-        {% empty %}
-        <tr>
-            <td colspan="4">No enrollments found.</td>
-        </tr>
-        {% endfor %}
-    </tbody>
-</table>
+{% block content %}
+
+<h2 class="fw-bold mb-4">Manage Enrollments</h2>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+
+                <thead class="table-light">
+                    <tr>
+                        <th>Student</th>
+                        <th>Course</th>
+                        <th>Enrollment Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for enrollment in enrollments %}
+                    <tr>
+                        <td>{{ enrollment.student.username }}</td>
+                        <td>{{ enrollment.course.title }}</td>
+                        <td>{{ enrollment.enrolled_at|date:"d M Y" }}</td>
+                        <td>
+                            <form method="POST" action="{% url 'enrollments:update_status' enrollment.id %}"
+                                class="d-flex gap-2">
+
+                                {% csrf_token %}
+
+                                <select name="status" class="form-select form-select-sm">
+
+                                    {% for value, label in status_choices %}
+
+                                    <option value="{{ value }}" {% if enrollment.status == value %}selected{% endif %}>
+                                        {{ label }}
+                                    </option>
+
+                                    {% endfor %}
+
+                                </select>
+
+                                <button type="submit" class="btn btn-sm btn-primary">
+                                    Update
+                                </button>
+
+                            </form>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="text-center text-muted py-4">
+                            No enrollments found.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
