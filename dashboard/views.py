@@ -51,12 +51,12 @@ def student_dashboard(request):
     if not request.user.groups.filter(name="Student").exists():
         raise PermissionDenied
 
-    enrolled_courses = Course.objects.filter(
-        students=request.user
-    ).select_related("instructor")
+    enrollments = Enrollment.objects.filter(
+        student=request.user
+    ).select_related("course", "course__instructor")
 
     return render(request, "dashboard/student.html", {
-        "enrolled_courses": enrolled_courses
+        "enrollments": enrollments
     })
 
 
@@ -94,8 +94,10 @@ def my_enrolled_courses(request):
     if not request.user.groups.filter(name="Student").exists():
         raise PermissionDenied
 
-    courses = Course.objects.filter(students=request.user)
+    enrollments = Enrollment.objects.filter(
+        student=request.user
+    ).select_related("course", "course__instructor")
 
     return render(request, "dashboard/my_enrolled_courses.html", {
-        "courses": courses
+        "enrollments": enrollments
     })

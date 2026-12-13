@@ -12,25 +12,25 @@
 
 <div class="row g-4">
 
-    {% for course in courses %}
+    {% for enrollment in enrollments %}
 
         <div class="col-md-6 col-xl-4">
             <div class="card shadow-sm h-100">
                 <div class="card-body p-4">
 
                     <span class="badge bg-success-subtle text-success mb-3">
-                        Enrolled
+                        {{ enrollment.get_status_display }}
                     </span>
 
-                    <h5 class="fw-bold">{{ course.title }}</h5>
+                    <h5 class="fw-bold">{{ enrollment.course.title }}</h5>
 
                     <p class="text-muted">
-                        {{ course.description }}
+                        {{ enrollment.course.description }}
                     </p>
 
                     <div class="mb-3">
                         <i class="bi bi-person-circle"></i>
-                        {{ course.instructor|default:"Not assigned" }}
+                        {{ enrollment.course.instructor|default:"Not assigned" }}
                     </div>
 
                     <a href="{% url 'materials:home' %}"
