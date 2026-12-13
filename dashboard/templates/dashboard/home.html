@@ -1,8 +1,22 @@
-<h1>Welcome to LearnHub!</h1>
+{% extends 'base.html' %}
 
-<h2>Hello, {{ request.user.username }}</h2>
+{% block title %}Home | LearnHub{% endblock %}
 
-<form method="POST" action="{% url 'accounts:logout' %}">
-    {% csrf_token %}
-    <button type="submit">Logout</button>
-</form>
+{% block content %}
+
+<div class="container py-5 text-center">
+
+    <h1>Welcome to LearnHub!</h1>
+
+    <h2>Hello, {{ request.user.username }}</h2>
+
+    <form method="POST" action="{% url 'accounts:logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-primary">
+            Logout
+        </button>
+    </form>
+
+</div>
+
+{% endblock %}

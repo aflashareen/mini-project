@@ -1,4 +1,3 @@
-
 {% extends 'base.html' %}
 
 {% block title %}Student Dashboard | LearnHub{% endblock %}
@@ -7,18 +6,15 @@
 
 <div class="container-fluid py-4">
 
-    <!-- Welcome Section -->
     <div class="student-welcome mb-4">
         <h2>Welcome, {{ request.user.username }}!</h2>
         <p>You are logged in as a Student.</p>
 
-        <a href="{% url 'dashboard:student_courses' %}"
-           class="btn explore-btn">
+        <a href="{% url 'dashboard:student_courses' %}" class="btn explore-btn">
             Explore Courses
         </a>
     </div>
 
-    <!-- Enrolled Courses -->
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h4 class="section-title">My Enrolled Courses</h4>
     </div>
@@ -27,43 +23,39 @@
 
         {% for course in enrolled_courses %}
 
-        <div class="col-md-6 col-lg-4">
+            <div class="col-md-6 col-lg-4">
+                <div class="student-course-card h-100">
 
-            <div class="student-course-card h-100">
+                    <div class="course-icon">
+                        <i class="bi bi-book-half"></i>
+                    </div>
 
-                <div class="course-icon">
-                    <i class="bi bi-book-half"></i>
+                    <h5>{{ course.title }}</h5>
+                    <p>{{ course.description }}</p>
+
+                    <div class="course-footer">
+                        <span>
+                            <i class="bi bi-person"></i>
+                            {{ course.instructor|default:"Not assigned" }}
+                        </span>
+                    </div>
+
                 </div>
-
-                <h5>{{ course.title }}</h5>
-
-                <p>{{ course.description }}</p>
-
-                <div class="course-footer">
-                    <span>
-                        <i class="bi bi-person"></i>
-                        {{ course.instructor|default:"Not assigned" }}
-                    </span>
-                </div>
-
             </div>
-
-        </div>
 
         {% empty %}
 
-        <div class="col-12">
-            <div class="empty-courses">
-                <i class="bi bi-journal-x"></i>
-                <h5>No Enrolled Courses Yet</h5>
-                <p>Explore available courses and start learning.</p>
+            <div class="col-12">
+                <div class="empty-courses">
+                    <i class="bi bi-journal-x"></i>
+                    <h5>No Enrolled Courses Yet</h5>
+                    <p>Explore available courses and start learning.</p>
 
-                <a href="{% url 'dashboard:student_courses' %}"
-                   class="btn explore-btn">
-                    Browse Courses
-                </a>
+                    <a href="{% url 'dashboard:student_courses' %}" class="btn explore-btn">
+                        Browse Courses
+                    </a>
+                </div>
             </div>
-        </div>
 
         {% endfor %}
 

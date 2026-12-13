@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block title %}My Enrolled Courses | LearnHub{% endblock %}
+
+{% block content %}
+
+<h2 class="fw-bold mb-2">My Enrolled Courses</h2>
+
+<p class="text-muted mb-4">
+    View all the courses you have enrolled in.
+</p>
+
+<div class="row g-4">
+
+    {% for course in courses %}
+
+        <div class="col-md-6 col-xl-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body p-4">
+
+                    <span class="badge bg-success-subtle text-success mb-3">
+                        Enrolled
+                    </span>
+
+                    <h5 class="fw-bold">{{ course.title }}</h5>
+
+                    <p class="text-muted">
+                        {{ course.description }}
+                    </p>
+
+                    <div class="mb-3">
+                        <i class="bi bi-person-circle"></i>
+                        {{ course.instructor|default:"Not assigned" }}
+                    </div>
+
+                    <a href="{% url 'materials:home' %}"
+                       class="btn btn-outline-primary btn-sm">
+                        View Learning Materials
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+    {% empty %}
+
+        <div class="col-12">
+            <div class="card shadow-sm border-0 p-4 text-center">
+
+                <i class="bi bi-journal-x fs-1 text-muted"></i>
+
+                <h5 class="mt-3">No Enrolled Courses Yet</h5>
+
+                <p class="text-muted">
+                    Explore available courses and start learning.
+                </p>
+
+                <a href="{% url 'dashboard:student_courses' %}"
+                   class="btn btn-primary">
+                    Explore Courses
+                </a>
+
+            </div>
+        </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}
