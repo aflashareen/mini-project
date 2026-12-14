@@ -10,7 +10,7 @@ class CourseForm(forms.ModelForm):
 
     class Meta:
         model = Course
-        fields = ["title", "description", "instructor"]
+        fields = ["title", "description", "instructor","max_students"]
 
     def __init__(self, *args, user=None, **kwargs):
         super().__init__(*args, **kwargs)

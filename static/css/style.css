@@ -36,6 +36,7 @@ body {
 body:not(:has(.auth-container)) {
     display: flex;
     flex-direction: column;
+    min-height: 100vh;
 }
 
 body:not(:has(.auth-container)) > .container-fluid {
@@ -47,21 +48,19 @@ body:not(:has(.auth-container)) > .container-fluid {
 body:not(:has(.auth-container)) > .container-fluid > .row {
     flex: 1;
     align-items: stretch;
-    min-height: 100%;
 }
 
 main.col-md-9.col-lg-10 {
-    display: flex;
-    flex-direction: column;
     min-width: 0;
     padding: 28px !important;
 }
 
-main > footer {
-    margin-top: auto;
-    padding-top: 25px;
+footer {
+    width: 100%;
+    margin: 0;
+    padding: 15px;
+    text-align: center;
 }
-
 
 /* =========================================
    SIDEBAR
@@ -69,7 +68,7 @@ main > footer {
 
 .sidebar {
     background: var(--navy);
-    min-height: 100%;
+    height: 100%;
     padding: 28px 18px !important;
     border-right: 1px solid var(--navy-light);
 }
